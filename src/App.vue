@@ -2,6 +2,7 @@
 import { ref, computed } from 'vue'
 
 // 1. Data produk rekuki
+// Tambah produk minuman 
 const products = ref([
   { id: 1, name: 'Dimsum Mentai', category: 'Makanan', price: 20000, image: '/etalase_makanan/Dimsumkuki.jpeg' },
   { id: 2, name: 'Donat Gembul', category: 'Makanan', price: 5000, image: '/etalase_makanan/Donatkuki.jpeg' },
