@@ -1,16 +1,18 @@
 <script setup>
 import { ref, computed } from 'vue'
 
-// 1. Data produk
+// 1. Data produk rekuki
 const products = ref([
-  { id: 1, name: 'Kopi Arabika Gayo 250g', category: 'Minuman', price: 85000, emoji: '☕' },
-  { id: 3, name: 'Headphone Wireless', category: 'Makanan', price: 350000, emoji: '🎧' },
-  { id: 4, name: 'Matcha Powder Premium', category: 'Minuman', price: 120000, emoji: '🍵' },
-  { id: 5, name: 'Topi Baseball Kanvas', category: 'Makanan', price: 55000, emoji: '🧢' },
-  { id: 6, name: 'Keyboard Mekanikal Mini', category: 'Makanan', price: 450000, emoji: '⌨️' },
+  { id: 1, name: 'Dimsum Mentai', category: 'Makanan', price: 20000, image: '/etalase/Dimsumkuki.jpeg' },
+  { id: 2, name: 'Donat Gembul', category: 'Makanan', price: 5000, image: '/etalase/Donatkuki.jpeg' },
+  { id: 3, name: 'Aneka Katsu', category: 'Makanan', price: 12000, image: '/etalase/Katsu.jpeg' },
+  { id: 4, name: 'Martabak Jowo', category: 'Makanan', price: 2500, image: '/etalase/Martabak.jpeg' },
+  { id: 5, name: 'Mie Ayam', category: 'Makanan', price: 12000, image: '/etalase/Mieayam.jpeg' },
+  { id: 6, name: 'Risol Gen Z', category: 'Makanan', price: 4000, image: '/etalase/Risolkuki.jpeg' },
 ])
 
-// 2. State untuk pencarian dan filter kategori
+
+// 2.State untuk pencarian dan filter kategori produk
 const searchQuery = ref('')
 const selectedCategory = ref('Semua')
 
@@ -28,7 +30,7 @@ const filteredProducts = computed(() => {
   })
 })
 
-// 4. Format harga Rupiah
+// 4.Format harga Rupiah
 const formatRupiah = (amount) => {
   return new Intl.NumberFormat('id-ID', {
     style: 'currency',
@@ -43,6 +45,7 @@ const selectProduct = (product) => {
 }
 </script>
 
+// Ini untuk mencantumkan header tokobuatan saya sendiri
 <template>
   <div class="app">
     <!-- Header / Navbar -->
@@ -77,12 +80,14 @@ const selectProduct = (product) => {
 
       <div v-if="filteredProducts.length > 0" class="grid">
         <div v-for="product in filteredProducts" :key="product.id" class="card">
-          <div class="thumb">{{ product.emoji }}</div>
+          <div class="thumb">
+           <img :src="product.image" :alt="product.name" class="product-img" />
+        </div>
           <span class="category-tag">{{ product.category }}</span>
           <h2 class="title">{{ product.name }}</h2>
           <p class="price">{{ formatRupiah(product.price) }}</p>
           <button class="btn-primary" @click="selectProduct(product)">
-            Lihat Produk
+            Pesan Sekarang
           </button>
         </div>
       </div>
@@ -183,13 +188,21 @@ body {
 }
 
 .thumb {
-  font-size: 3.5rem;
-  text-align: center;
   background: #f9fafb;
-  padding: 1.25rem;
+  padding: 0;
   border-radius: 8px;
   margin-bottom: 0.9rem;
+  overflow: hidden;
+  height: 150px;
 }
+
+.product-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
 
 .category-tag {
   font-size: 0.72rem;
@@ -231,3 +244,8 @@ body {
   padding: 2.5rem 0;
 }
 </style>
+
+// di line 12, awalnya saya pekai posisi header yang sticky, nah itu headernya tetap nempel/ngikut ke scroll pak, Tapi saya cari tau
+// baiknya pakai static kalau mau headernya g ikut nempel pas digulir, jadi tetepstay di halaman awal atau posisi awal
+// line 84 untuk ganti etalase produk menjadi ada foto produk saya, bukan hanya emoji
+// line 190 saya rubah karna kalog dirubah hasilnya menyesuaikan foto nya sendiri, jadi g ketata di front end nya
