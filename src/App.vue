@@ -3,12 +3,18 @@ import { ref, computed } from 'vue'
 
 // 1. Data produk rekuki
 const products = ref([
-  { id: 1, name: 'Dimsum Mentai', category: 'Makanan', price: 20000, image: '/etalase/Dimsumkuki.jpeg' },
-  { id: 2, name: 'Donat Gembul', category: 'Makanan', price: 5000, image: '/etalase/Donatkuki.jpeg' },
-  { id: 3, name: 'Aneka Katsu', category: 'Makanan', price: 12000, image: '/etalase/Katsu.jpeg' },
-  { id: 4, name: 'Martabak Jowo', category: 'Makanan', price: 2500, image: '/etalase/Martabak.jpeg' },
-  { id: 5, name: 'Mie Ayam', category: 'Makanan', price: 12000, image: '/etalase/Mieayam.jpeg' },
-  { id: 6, name: 'Risol Gen Z', category: 'Makanan', price: 4000, image: '/etalase/Risolkuki.jpeg' },
+  { id: 1, name: 'Dimsum Mentai', category: 'Makanan', price: 20000, image: '/etalase_makanan/Dimsumkuki.jpeg' },
+  { id: 2, name: 'Donat Gembul', category: 'Makanan', price: 5000, image: '/etalase_makanan/Donatkuki.jpeg' },
+  { id: 3, name: 'Aneka Katsu', category: 'Makanan', price: 12000, image: '/etalase_makanan/Katsu.jpeg' },
+  { id: 4, name: 'Martabak Jowo', category: 'Makanan', price: 2500, image: '/etalase_makanan/Martabak.jpeg' },
+  { id: 5, name: 'Mie Ayam', category: 'Makanan', price: 12000, image: '/etalase_makanan/Mieayam.jpeg' },
+  { id: 6, name: 'Risol Gen Z', category: 'Makanan', price: 4000, image: '/etalase_makanan/Risolkuki.jpeg' },
+  { id: 7, name: 'Matcha Latte', category: 'Minuman', price: 4000, image: '/etalase_minuman/Matcha_Latte.jpg' },
+  { id: 8, name: 'Strawberry Milky', category: 'Minuman', price: 4000, image: '/etalase_minuman/Strawbery_Milky.jpg' },
+  { id: 9, name: 'Caramel Frappuccino', category: 'Minuman', price: 4000, image: '/etalase_minuman/Caramel_Frappuccino.jpg' },
+  { id: 10, name: 'Ice Tea', category: 'Minuman', price: 4000, image: '/etalase_minuman/Ice_Tea.jpg' },
+  { id: 11, name: 'Lemon Tea', category: 'Minuman', price: 4000, image: '/etalase_minuman/Lemon_Tea.jpg' },
+  { id: 12, name: 'Frappe Choco Milky', category: 'Minuman', price: 4000, image: '/etalase_minuman/Frappe_Choco.jpg' },
 ])
 
 
